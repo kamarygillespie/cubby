@@ -312,6 +312,7 @@ export default async function Home({
     { href: "/stores", label: "Stores", Icon: Store },
     { href: "/closet", label: "Closet", Icon: Shirt },
     { href: "/looking-for", label: "Looking for", Icon: Search },
+    { href: "/gifts", label: "Gifts", Icon: Gift },
   ];
 
   return (

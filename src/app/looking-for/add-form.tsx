@@ -16,8 +16,10 @@ import { addLookingForAction } from "./actions";
 export function AddLookingForForm() {
   const [state, action, pending] = useActionState(
     async (prev: { error?: string; added?: string } | null, data: FormData) => {
+      // Clear right away (the values are already in `data`), so typing
+      // the next one while this saves isn't wiped when it finishes.
+      formRef.current?.reset();
       const result = await addLookingForAction(prev, data);
-      if (result.added) formRef.current?.reset();
       return result;
     },
     null,

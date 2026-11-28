@@ -59,6 +59,10 @@ Scope is deliberately tight for V1 so Oct 10 is achievable, with everything else
 - Installable PWA (mobile + desktop)
 - Theme picker: Light / Dim / Dark / System. "Dim" is the in-between option — a soft slate palette with lower contrast than dark; System (the default) follows the OS setting. Saved per device, not per account (see `ARCHITECTURE.md` → Theming)
 
+### Gifts I'm giving (KAM-104)
+
+- `/gifts` (desktop header and More) plans gifts for other people. You add people with an optional group ("My family", "Mav's family") and budget, and each gets gift ideas (title, optional price, link and notes). Each idea moves **Idea → Bought → Wrapped → Given** with one tap on its status (tapping Given goes back to Idea, so a mistake is easy to undo). Each person shows spent vs. budget, where spent = bought, wrapped and given, with a bar that turns red and "$10.00 over" when over budget. An overall summary shows people, spent of total budget, and how many still have nothing bought. **Copy for ideas** copies a prompt for ChatGPT or Claude asking for gifts under what's left in that person's budget, listing what's covered and the ideas so far. Separate from the owner's own wishlist and spending
+
 ### Looking for (KAM-102)
 
 - `/looking-for` (desktop header, More, and "Haven't found one yet?" on Add item) lists things wanted before a product is found: a name, plus an optional budget ("up to $60") and notes. **Found it** opens Add item with the notes and type carried over ("Found your desk lamp?"), and saving ticks the entry off into **Found** ("→ the item it became"). **Copy wishlist** adds a "Still looking for" section, and its ideas prompt asks for 2 or 3 specific products for each. Entries never count toward totals, price checks or spending. Showing them to gift-givers on share links is not built yet
