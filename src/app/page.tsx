@@ -59,6 +59,7 @@ import { TotalsDashboard } from "./totals-dashboard";
 import { RecapBanner } from "./recap-banner";
 import { listLookingFor } from "@/lib/db/looking-for";
 import { PriceCheckProvider } from "./check-price";
+import { ListsProvider } from "./lists-context";
 import { CheckInBanner } from "./check-in-banner";
 import { isCheckInCandidate, showCheckInBanner } from "@/lib/cooling-off";
 import { ItemSelectionProvider } from "./item-selection";
@@ -383,133 +384,137 @@ export default async function Home({
             </ItemsPendingContent>
           </div>
         ) : (
-          <ItemSelectionProvider key={view}>
-            <PriceCheckProvider items={priceChecks}>
-              <ItemsToolbar
-                filterOptions={{
-                  categories,
-                  itemTypes,
-                  hasFavoriteStores: favoriteStores.length > 0,
-                  // Wishlist items Cubby couldn't price-check (KAM-90).
-                  needsCheckCount: filterByView(items, view).filter((i) =>
-                    failedPriceChecks.has(i.id),
-                  ).length,
-                  // KAM-103: Not on a list.
-                  hasLists: wishlists.length > 0,
-                  unlistedCount: filterByView(items, view).filter(
-                    (i) => !listedIds.has(i.id),
-                  ).length,
-                  // KAM-96: shows the Hide sold out toggle.
-                  soldOutCount: filterByView(items, view).filter(
-                    (i) => i.in_stock === false,
-                  ).length,
-                  storeName: storeFilter
-                    ? (items.find(
-                        (i) => storeKey(i.store_brand) === storeFilter,
-                      )?.store_brand ?? storeFilter)
-                    : null,
-                }}
-                showActions={view === "wishlist"}
-                canSelect={shownItems.length > 0}
-                // Check all prices (KAM-88): each item's store, so checks can
-                // run in parallel without two at once on the same store.
-                priceChecks={priceChecks}
-                // Copy wishlist (KAM-91): the Wishlist tab's matching items.
-                lookingFor={lookingForEntries
-                  .filter((e) => !e.found_at)
-                  .map((e) => ({
-                    title: e.title,
-                    notes: e.notes,
-                    budget: e.budget,
-                  }))}
-                copyItems={
-                  view === "wishlist"
-                    ? visibleItems.map((i) => ({
-                        title: i.title,
-                        store: i.store_brand,
-                        price: i.price,
-                        salePrice: i.sale_price,
-                        type: i.item_type.name,
-                        category: i.item_type.category.name,
-                        interest: i.interest_level,
-                        link: i.link,
-                        notes: i.notes,
-                      }))
-                    : []
-                }
-                filtered={Boolean(
-                  categoryId ||
-                  itemTypeId ||
-                  onSaleOnly ||
-                  needsCheckOnly ||
-                  hideSoldOut ||
-                  unlistedOnly ||
-                  favoritesOnly ||
-                  storeFilter,
-                )}
-              />
-              {view === "wishlist" && (
-                <AddToWishlistBar
-                  // Select all = what's on screen.
-                  itemIds={shownItems.map((i) => i.id)}
-                  itemTypeGroups={groupItemTypesByCategory(itemTypes)}
-                  itemInfo={Object.fromEntries(
-                    shownItems.map((i) => [
-                      i.id,
-                      {
-                        title: i.title,
-                        price: i.price === null ? null : effectivePrice(i),
-                      },
-                    ]),
+          <ListsProvider
+            lists={wishlists.map((w) => ({ id: w.id, name: w.name }))}
+          >
+            <ItemSelectionProvider key={view}>
+              <PriceCheckProvider items={priceChecks}>
+                <ItemsToolbar
+                  filterOptions={{
+                    categories,
+                    itemTypes,
+                    hasFavoriteStores: favoriteStores.length > 0,
+                    // Wishlist items Cubby couldn't price-check (KAM-90).
+                    needsCheckCount: filterByView(items, view).filter((i) =>
+                      failedPriceChecks.has(i.id),
+                    ).length,
+                    // KAM-103: Not on a list.
+                    hasLists: wishlists.length > 0,
+                    unlistedCount: filterByView(items, view).filter(
+                      (i) => !listedIds.has(i.id),
+                    ).length,
+                    // KAM-96: shows the Hide sold out toggle.
+                    soldOutCount: filterByView(items, view).filter(
+                      (i) => i.in_stock === false,
+                    ).length,
+                    storeName: storeFilter
+                      ? (items.find(
+                          (i) => storeKey(i.store_brand) === storeFilter,
+                        )?.store_brand ?? storeFilter)
+                      : null,
+                  }}
+                  showActions={view === "wishlist"}
+                  canSelect={shownItems.length > 0}
+                  // Check all prices (KAM-88): each item's store, so checks can
+                  // run in parallel without two at once on the same store.
+                  priceChecks={priceChecks}
+                  // Copy wishlist (KAM-91): the Wishlist tab's matching items.
+                  lookingFor={lookingForEntries
+                    .filter((e) => !e.found_at)
+                    .map((e) => ({
+                      title: e.title,
+                      notes: e.notes,
+                      budget: e.budget,
+                    }))}
+                  copyItems={
+                    view === "wishlist"
+                      ? visibleItems.map((i) => ({
+                          title: i.title,
+                          store: i.store_brand,
+                          price: i.price,
+                          salePrice: i.sale_price,
+                          type: i.item_type.name,
+                          category: i.item_type.category.name,
+                          interest: i.interest_level,
+                          link: i.link,
+                          notes: i.notes,
+                        }))
+                      : []
+                  }
+                  filtered={Boolean(
+                    categoryId ||
+                    itemTypeId ||
+                    onSaleOnly ||
+                    needsCheckOnly ||
+                    hideSoldOut ||
+                    unlistedOnly ||
+                    favoritesOnly ||
+                    storeFilter,
                   )}
-                  wishlists={wishlists.map((w) => {
-                    const ids = w.wishlist_items.map((wi) => wi.item_id);
-                    return {
-                      id: w.id,
-                      name: w.name,
-                      itemIds: ids,
-                      // Split into lists I have (KAM-103) starts from these.
-                      total: ids.reduce(
-                        (sum, id) =>
-                          sum + (priceById.has(id) ? priceById.get(id)! : 0),
-                        0,
-                      ),
-                    };
-                  })}
                 />
-              )}
-              <ItemsPendingContent>
-                {shownGroups ? (
-                  <ItemsGroupedList
-                    groups={shownGroups}
-                    listsByItem={listsByItem}
-                    failedPriceChecks={failedPriceChecks}
-                    emptyState={emptyState}
-                  />
-                ) : (
-                  <ItemsList
-                    items={shownItems}
-                    listsByItem={listsByItem}
-                    failedPriceChecks={failedPriceChecks}
-                    emptyState={emptyState}
-                  />
-                )}
-                {hiddenCount > 0 && (
-                  <Link
-                    href={`/?${showMoreParams.toString()}`}
-                    scroll={false}
-                    className={buttonVariants({
-                      variant: "outline",
-                      className: "self-center",
+                {view === "wishlist" && (
+                  <AddToWishlistBar
+                    // Select all = what's on screen.
+                    itemIds={shownItems.map((i) => i.id)}
+                    itemTypeGroups={groupItemTypesByCategory(itemTypes)}
+                    itemInfo={Object.fromEntries(
+                      shownItems.map((i) => [
+                        i.id,
+                        {
+                          title: i.title,
+                          price: i.price === null ? null : effectivePrice(i),
+                        },
+                      ]),
+                    )}
+                    wishlists={wishlists.map((w) => {
+                      const ids = w.wishlist_items.map((wi) => wi.item_id);
+                      return {
+                        id: w.id,
+                        name: w.name,
+                        itemIds: ids,
+                        // Split into lists I have (KAM-103) starts from these.
+                        total: ids.reduce(
+                          (sum, id) =>
+                            sum + (priceById.has(id) ? priceById.get(id)! : 0),
+                          0,
+                        ),
+                      };
                     })}
-                  >
-                    Show {Math.min(ITEMS_PAGE_SIZE, hiddenCount)} more (
-                    {hiddenCount} not shown)
-                  </Link>
+                  />
                 )}
-              </ItemsPendingContent>
-            </PriceCheckProvider>
-          </ItemSelectionProvider>
+                <ItemsPendingContent>
+                  {shownGroups ? (
+                    <ItemsGroupedList
+                      groups={shownGroups}
+                      listsByItem={listsByItem}
+                      failedPriceChecks={failedPriceChecks}
+                      emptyState={emptyState}
+                    />
+                  ) : (
+                    <ItemsList
+                      items={shownItems}
+                      listsByItem={listsByItem}
+                      failedPriceChecks={failedPriceChecks}
+                      emptyState={emptyState}
+                    />
+                  )}
+                  {hiddenCount > 0 && (
+                    <Link
+                      href={`/?${showMoreParams.toString()}`}
+                      scroll={false}
+                      className={buttonVariants({
+                        variant: "outline",
+                        className: "self-center",
+                      })}
+                    >
+                      Show {Math.min(ITEMS_PAGE_SIZE, hiddenCount)} more (
+                      {hiddenCount} not shown)
+                    </Link>
+                  )}
+                </ItemsPendingContent>
+              </PriceCheckProvider>
+            </ItemSelectionProvider>
+          </ListsProvider>
         )}
       </ItemsNavigationProvider>
     </div>
