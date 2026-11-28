@@ -201,7 +201,8 @@ export function wishlistHighlight(items: Item[]): {
   };
 }
 
-// How many item cards a page renders at first, and per "Show more". Totals,
+// How many item cards a page renders at first, and per batch loaded on
+// scroll (KAM-109). Totals,
 // counts, filters and group sums always use every matching item; only the
 // number of rendered cards is capped (KAM-45).
 export const ITEMS_PAGE_SIZE = 50;
