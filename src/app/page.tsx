@@ -64,6 +64,7 @@ import { CheckInBanner } from "./check-in-banner";
 import { isCheckInCandidate, showCheckInBanner } from "@/lib/cooling-off";
 import { ItemSelectionProvider } from "./item-selection";
 import { AddToWishlistBar } from "./add-to-wishlist-bar";
+import { LoadMoreOnScroll } from "./load-more-on-scroll";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -499,17 +500,11 @@ export default async function Home({
                     />
                   )}
                   {hiddenCount > 0 && (
-                    <Link
+                    <LoadMoreOnScroll
+                      key={show}
                       href={`/?${showMoreParams.toString()}`}
-                      scroll={false}
-                      className={buttonVariants({
-                        variant: "outline",
-                        className: "self-center",
-                      })}
-                    >
-                      Show {Math.min(ITEMS_PAGE_SIZE, hiddenCount)} more (
-                      {hiddenCount} not shown)
-                    </Link>
+                      label={`Show ${Math.min(ITEMS_PAGE_SIZE, hiddenCount)} more (${hiddenCount} not shown)`}
+                    />
                   )}
                 </ItemsPendingContent>
               </PriceCheckProvider>

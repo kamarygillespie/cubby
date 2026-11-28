@@ -1,6 +1,6 @@
 import { test, expect, seedItems } from "./fixtures";
 
-test("long wishlists render 50 cards at a time; totals stay complete", async ({
+test("long wishlists load 50 cards at a time as you scroll; totals stay complete", async ({
   page,
   user,
 }) => {
@@ -21,7 +21,8 @@ test("long wishlists render 50 cards at a time; totals stay complete", async ({
   await expect(page.getByText("60 items · $600.00")).toBeVisible();
   await expect(cards).toHaveCount(50);
 
-  await page.getByRole("link", { name: "Show 10 more (10 not shown)" }).click();
+  // Reaching the bottom loads the rest, no tap needed (KAM-109)
+  await cards.nth(49).scrollIntoViewIfNeeded();
   await expect(cards).toHaveCount(60);
   await expect(page).toHaveURL(/group=category/); // other params survive
   await expect(page.getByRole("link", { name: /more/ })).toHaveCount(0);
