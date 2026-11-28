@@ -84,6 +84,77 @@ export type Database = {
         };
         Relationships: [];
       };
+      gift_ideas: {
+        Row: {
+          created_at: string;
+          giftee_id: string;
+          id: string;
+          link: string | null;
+          notes: string | null;
+          price: number | null;
+          status: string;
+          title: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          giftee_id: string;
+          id?: string;
+          link?: string | null;
+          notes?: string | null;
+          price?: number | null;
+          status?: string;
+          title: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          giftee_id?: string;
+          id?: string;
+          link?: string | null;
+          notes?: string | null;
+          price?: number | null;
+          status?: string;
+          title?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "gift_ideas_giftee_id_fkey";
+            columns: ["giftee_id"];
+            isOneToOne: false;
+            referencedRelation: "giftees";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      giftees: {
+        Row: {
+          budget: number | null;
+          created_at: string;
+          group_name: string | null;
+          id: string;
+          name: string;
+          user_id: string;
+        };
+        Insert: {
+          budget?: number | null;
+          created_at?: string;
+          group_name?: string | null;
+          id?: string;
+          name: string;
+          user_id?: string;
+        };
+        Update: {
+          budget?: number | null;
+          created_at?: string;
+          group_name?: string | null;
+          id?: string;
+          name?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       item_claims: {
         Row: {
           claimer_key: string;

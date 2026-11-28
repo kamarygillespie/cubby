@@ -592,6 +592,32 @@ create table public.looking_for (
 
 RLS: own rows only for select, insert, update and delete. Insert and update also require that `item_type_id` is a type the owner can see, and that `found_item_id` is the owner's own item. Separate from `items`, so entries never reach totals, price checks or spending.
 
+## SQL — Gift Planner (migration `20261128100000`, KAM-104)
+
+```sql
+create table public.giftees (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  name text not null,            -- 1–60 chars
+  group_name text,               -- e.g. "My family", ≤ 40
+  budget numeric(10,2) check (budget > 0),
+  created_at timestamptz not null default now()
+);
+create table public.gift_ideas (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  giftee_id uuid not null references public.giftees(id) on delete cascade,
+  title text not null,           -- 1–120 chars
+  price numeric(10,2) check (price >= 0),
+  link text,                     -- http(s) only
+  notes text,                    -- ≤ 500
+  status text not null default 'idea' check (status in ('idea','bought','wrapped','given')),
+  created_at timestamptz not null default now()
+);
+```
+
+RLS: owners manage their own rows. A gift idea's `giftee_id` must be one of the owner's own people. Separate from `items`, so nothing here reaches the wishlist, totals or spending.
+
 ## SQL — Seed Data (Default Taxonomy)
 
 ```sql
