@@ -111,6 +111,8 @@ export type ItemGroup = {
 function groupBy(
   items: Item[],
   keyOf: (item: Item) => { id: string; name: string },
+  // Group ids in display order; groups sort by name when omitted.
+  order?: readonly string[],
 ): ItemGroup[] {
   const groups = new Map<string, ItemGroup>();
 
@@ -129,7 +131,11 @@ function groupBy(
     groups.set(key.id, group);
   }
 
-  return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name));
+  return [...groups.values()].sort((a, b) =>
+    order
+      ? order.indexOf(a.id) - order.indexOf(b.id)
+      : a.name.localeCompare(b.name),
+  );
 }
 
 export function groupByCategory(items: Item[]): ItemGroup[] {
@@ -138,6 +144,33 @@ export function groupByCategory(items: Item[]): ItemGroup[] {
 
 export function groupByItemType(items: Item[]): ItemGroup[] {
   return groupBy(items, (item) => item.item_type);
+}
+
+// Price bands (KAM-111), by the price an item is going for now (its sale
+// price when on sale). $30 lands in "$30–$100" and $100 in "$100+".
+const PRICE_BANDS = [
+  { id: "under-30", name: "Under $30" },
+  { id: "30-100", name: "$30–$100" },
+  { id: "100-plus", name: "$100+" },
+  { id: "no-price", name: "No price" },
+] as const;
+
+export function priceBand(item: Prices): (typeof PRICE_BANDS)[number] {
+  if (item.price === null) return PRICE_BANDS[3];
+  const price = effectivePrice(item);
+  return price < 30
+    ? PRICE_BANDS[0]
+    : price < 100
+      ? PRICE_BANDS[1]
+      : PRICE_BANDS[2];
+}
+
+export function groupByPrice(items: Item[]): ItemGroup[] {
+  return groupBy(
+    items,
+    priceBand,
+    PRICE_BANDS.map((b) => b.id),
+  );
 }
 
 export function activeWishlistItems(items: Item[]): Item[] {

@@ -41,6 +41,7 @@ const GROUP_OPTIONS = [
   { value: ALL, label: "All items" },
   { value: "category", label: "By category" },
   { value: "itemType", label: "By item type" },
+  { value: "price", label: "By price" },
 ];
 
 const SORT_OPTIONS = [

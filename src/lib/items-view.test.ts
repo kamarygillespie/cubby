@@ -12,6 +12,8 @@ import {
   filterItems,
   groupByCategory,
   groupByItemType,
+  groupByPrice,
+  priceBand,
   isOnSale,
   sortItems,
   totalSpent,
@@ -453,5 +455,36 @@ describe("not on a list (KAM-103)", () => {
       ),
     ).toEqual(["b"]);
     expect(filterItems([a, b], { listed: new Set(["a"]) })).toHaveLength(2);
+  });
+});
+
+describe("groupByPrice (KAM-111)", () => {
+  test("bands by current price, cheapest first, with no-price last", () => {
+    const groups = groupByPrice([
+      makeItem({ price: null }),
+      makeItem({ price: 150 }),
+      makeItem({ price: 120, sale_price: 25 }), // on sale: counts as $25
+      makeItem({ price: 30 }),
+      makeItem({ price: 29 }),
+      makeItem({ price: 100 }),
+    ]);
+    expect(groups.map((g) => [g.name, g.count, g.totalPrice])).toEqual([
+      ["Under $30", 2, 54],
+      ["$30–$100", 1, 30],
+      ["$100+", 2, 250],
+      ["No price", 1, 0],
+    ]);
+  });
+
+  test("leaves out empty bands", () => {
+    expect(groupByPrice([makeItem({ price: 40 })]).map((g) => g.name)).toEqual([
+      "$30–$100",
+    ]);
+  });
+
+  test("puts exact boundaries in the higher band", () => {
+    expect(priceBand({ price: 30, sale_price: null }).name).toBe("$30–$100");
+    expect(priceBand({ price: 100, sale_price: null }).name).toBe("$100+");
+    expect(priceBand({ price: 99.99, sale_price: null }).name).toBe("$30–$100");
   });
 });

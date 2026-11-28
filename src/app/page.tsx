@@ -40,6 +40,7 @@ import {
   filterItems,
   groupByCategory,
   groupByItemType,
+  groupByPrice,
   limitGroups,
   parseShowCount,
   sortItems,
@@ -276,7 +277,9 @@ export default async function Home({
       ? groupByCategory(visibleItems)
       : group === "itemType"
         ? groupByItemType(visibleItems)
-        : null;
+        : group === "price"
+          ? groupByPrice(visibleItems)
+          : null;
   const limited = allGroups ? limitGroups(allGroups, show) : null;
   const shownGroups = limited?.groups ?? null;
   const shownItems = shownGroups
