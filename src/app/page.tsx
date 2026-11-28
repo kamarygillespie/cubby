@@ -65,6 +65,9 @@ import { isCheckInCandidate, showCheckInBanner } from "@/lib/cooling-off";
 import { ItemSelectionProvider } from "./item-selection";
 import { AddToWishlistBar } from "./add-to-wishlist-bar";
 import { LoadMoreOnScroll } from "./load-more-on-scroll";
+import { WideViewProvider } from "./wide-view";
+import { WIDE_VIEW_COOKIE } from "@/lib/wide-view";
+import { cookies } from "next/headers";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -158,6 +161,7 @@ export default async function Home({
   }
 
   const params = await searchParams;
+  const wideView = (await cookies()).get(WIDE_VIEW_COOKIE)?.value === "1"; // KAM-110
   const categoryId = firstParam(params.category) ?? null;
   const itemTypeId = firstParam(params.itemType) ?? null;
   const onSaleOnly = firstParam(params.onSale) === "1";
@@ -318,7 +322,10 @@ export default async function Home({
   ];
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-3 p-4">
+    <WideViewProvider
+      initialWide={wideView}
+      className="mx-auto flex min-h-screen w-full flex-col gap-3 p-4"
+    >
       <header className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 flex-col">
           <h1 className="text-2xl leading-7 font-semibold">Cubby</h1>
@@ -512,6 +519,6 @@ export default async function Home({
           </ListsProvider>
         )}
       </ItemsNavigationProvider>
-    </div>
+    </WideViewProvider>
   );
 }

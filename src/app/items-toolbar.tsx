@@ -15,6 +15,7 @@ import { CopyWishlistDialog } from "./copy-wishlist-dialog";
 import { ActiveFilters, FilterSheet, type FilterOptions } from "./filter-sheet";
 import { useItemSelection } from "./item-selection";
 import { ViewTabs } from "./view-tabs";
+import { WideViewToggle } from "./wide-view";
 
 // The single row above the item grid (KAM-61): tabs, Filter, and "…".
 export function ItemsToolbar({
@@ -57,6 +58,7 @@ export function ItemsToolbar({
       <div className="flex items-center justify-between gap-2">
         <ViewTabs />
         <div className="flex shrink-0 items-center gap-1">
+          <WideViewToggle />
           <FilterSheet {...filterOptions} />
           {hasActions && (
             <Popover open={menuOpen} onOpenChange={setMenuOpen}>
