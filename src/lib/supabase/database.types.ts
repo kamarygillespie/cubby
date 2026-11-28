@@ -317,6 +317,7 @@ export type Database = {
           archived_at: string | null;
           created_at: string;
           discount_percent: number | null;
+          gift_from: string | null;
           gifted: boolean;
           id: string;
           image_url: string | null;
@@ -337,6 +338,7 @@ export type Database = {
           stock_size: string | null;
           store_brand: string | null;
           target_price: number | null;
+          thanked_at: string | null;
           title: string;
           updated_at: string;
           user_id: string;
@@ -345,6 +347,7 @@ export type Database = {
           archived_at?: string | null;
           created_at?: string;
           discount_percent?: number | null;
+          gift_from?: string | null;
           gifted?: boolean;
           id?: string;
           image_url?: string | null;
@@ -365,6 +368,7 @@ export type Database = {
           stock_size?: string | null;
           store_brand?: string | null;
           target_price?: number | null;
+          thanked_at?: string | null;
           title: string;
           updated_at?: string;
           user_id: string;
@@ -373,6 +377,7 @@ export type Database = {
           archived_at?: string | null;
           created_at?: string;
           discount_percent?: number | null;
+          gift_from?: string | null;
           gifted?: boolean;
           id?: string;
           image_url?: string | null;
@@ -393,6 +398,7 @@ export type Database = {
           stock_size?: string | null;
           store_brand?: string | null;
           target_price?: number | null;
+          thanked_at?: string | null;
           title?: string;
           updated_at?: string;
           user_id?: string;
