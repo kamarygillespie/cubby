@@ -2,7 +2,8 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import { Gift, Ruler } from "lucide-react";
+import { Gift, Ruler, Search } from "lucide-react";
+import { formatCurrency } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { getSharedWishlist } from "@/lib/db/wishlists";
 import { getSharedClaims } from "@/lib/db/claims";
@@ -124,6 +125,42 @@ export default async function SharedWishlistPage({
         </p>
       ) : (
         <SharedItems token={token} items={items} owner={claims.owner} />
+      )}
+
+      {extras.lookingFor.length > 0 && (
+        <section
+          aria-label="Ideas"
+          className="bg-muted/40 flex flex-col gap-2 rounded-xl border p-4"
+        >
+          <h2 className="flex items-center gap-1.5 font-medium">
+            <Search className="size-4" aria-hidden />
+            Ideas
+          </h2>
+          <p className="text-muted-foreground text-sm">
+            Things I&apos;m still looking for, if you&apos;d like to pick one
+            out yourself.
+          </p>
+          <ul className="flex flex-col gap-1.5 text-sm">
+            {extras.lookingFor.map((idea, i) => (
+              <li key={i}>
+                <span className="font-medium">{idea.title}</span>
+                {(idea.budget !== null || idea.notes) && (
+                  <span className="text-muted-foreground">
+                    {" · "}
+                    {[
+                      idea.budget !== null
+                        ? `up to ${formatCurrency(idea.budget)}`
+                        : null,
+                      idea.notes,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <GiftCardIdeas

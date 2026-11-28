@@ -64,6 +64,8 @@ export type ListExtras = {
   sizes: Sizes | null;
   // The list's occasion (KAM-79), "YYYY-MM-DD".
   occasionDate: string | null;
+  // The owner's open Looking for entries, when the list shares them (KAM-105).
+  lookingFor: { title: string; budget: number | null; notes: string | null }[];
   items: Map<
     string,
     {
@@ -83,12 +85,14 @@ export function parseListExtras(raw: unknown): ListExtras {
   const extras: ListExtras = {
     sizes: null,
     occasionDate: null,
+    lookingFor: [],
     items: new Map(),
   };
   if (!raw || typeof raw !== "object") return extras;
   const data = raw as {
     sizes?: unknown;
     occasion_date?: unknown;
+    looking_for?: unknown;
     items?: unknown;
   };
   if (
@@ -99,6 +103,18 @@ export function parseListExtras(raw: unknown): ListExtras {
   }
   const sizes = parseSizes(data.sizes);
   extras.sizes = hasSizes(sizes) ? sizes : null;
+  if (Array.isArray(data.looking_for)) {
+    for (const entry of data.looking_for.slice(0, 50)) {
+      if (!entry || typeof entry !== "object") continue;
+      const e = entry as Record<string, unknown>;
+      if (typeof e.title !== "string" || !e.title.trim()) continue;
+      extras.lookingFor.push({
+        title: e.title.slice(0, 120),
+        budget: typeof e.budget === "number" ? e.budget : null,
+        notes: typeof e.notes === "string" ? e.notes.slice(0, 500) : null,
+      });
+    }
+  }
   if (Array.isArray(data.items)) {
     for (const entry of data.items) {
       if (!entry || typeof entry !== "object") continue;
