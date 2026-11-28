@@ -65,7 +65,7 @@ Scope is deliberately tight for V1 so Oct 10 is achievable, with everything else
 
 ### Looking for (KAM-102)
 
-- `/looking-for` (desktop header, More, and "Haven't found one yet?" on Add item) lists things wanted before a product is found: a name, plus an optional budget ("up to $60") and notes. **Found it** opens Add item with the notes and type carried over ("Found your desk lamp?"), and saving ticks the entry off into **Found** ("→ the item it became"). **Copy wishlist** adds a "Still looking for" section, and its ideas prompt asks for 2 or 3 specific products for each. Entries never count toward totals, price checks or spending. Showing them to gift-givers on share links is not built yet
+- `/looking-for` (desktop header, More, and "Haven't found one yet?" on Add item) lists things wanted before a product is found: a name, plus an optional budget ("up to $60") and notes. **Found it** opens Add item with the notes and type carried over ("Found your desk lamp?"), and saving ticks the entry off into **Found** ("→ the item it became"). **Copy wishlist** adds a "Still looking for" section, and its ideas prompt asks for 2 or 3 specific products for each. Entries never count toward totals, price checks or spending. **On share links (KAM-105):** each list's page has **Show my Looking for ideas** (off by default). When it's on, the share page has an **Ideas** section ("Desk lamp · up to $60.00 · warm light") for givers who'd rather pick something themselves. It's read-only and shows open entries only
 
 ## V1.5 — Post-Launch Hardening (no fixed date)
 

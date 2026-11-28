@@ -11,6 +11,7 @@ import {
   removeItemFromWishlist,
   renameWishlist,
   setOccasionDate,
+  setWishlistShowLookingFor,
   setWishlistShowNotes,
 } from "@/lib/db/wishlists";
 import { parseOccasionDate } from "@/lib/occasion";
@@ -283,4 +284,13 @@ export async function splitIntoExistingWishlists(input: {
   } catch {
     return { ok: false, error: "Couldn't split the items. Try again." };
   }
+}
+
+// Looking for ideas on the share link (KAM-105).
+export async function setShowLookingForAction(
+  wishlistId: string,
+  show: boolean,
+) {
+  await setWishlistShowLookingFor(await createClient(), wishlistId, show);
+  revalidatePath(`/wishlists/${wishlistId}`);
 }

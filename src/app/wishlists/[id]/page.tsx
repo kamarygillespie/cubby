@@ -13,6 +13,7 @@ import { getSizes } from "@/lib/db/sizes";
 import { hasSizes } from "@/lib/sizes";
 import { ShowSizesToggle } from "./show-sizes-toggle";
 import { ShowNotesToggle } from "./show-notes-toggle";
+import { ShowLookingForToggle } from "./show-looking-for-toggle";
 import { OccasionDateField } from "./occasion-date-field";
 import { effectivePrice } from "@/lib/items-view";
 import { formatCurrency } from "@/lib/format";
@@ -83,6 +84,10 @@ export default async function WishlistPage({
       <OccasionDateField
         wishlistId={wishlist.id}
         date={wishlist.occasion_date}
+      />
+      <ShowLookingForToggle
+        wishlistId={wishlist.id}
+        show={wishlist.show_looking_for}
       />
       <ShowNotesToggle wishlistId={wishlist.id} show={wishlist.show_notes} />
       <ShowSizesToggle

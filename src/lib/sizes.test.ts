@@ -140,3 +140,22 @@ describe("savedSizeFor (KAM-97)", () => {
     expect(savedSizeFor(null, "Sneakers", "Shoes")).toBeNull();
   });
 });
+
+describe("Looking for on share pages (KAM-105)", () => {
+  it("reads the shared entries, skipping bad ones", () => {
+    const extras = parseListExtras({
+      looking_for: [
+        { title: "Desk lamp", budget: 60, notes: "warm light" },
+        { title: "" },
+        "nope",
+      ],
+      items: [],
+    });
+    expect(extras.lookingFor).toEqual([
+      { title: "Desk lamp", budget: 60, notes: "warm light" },
+    ]);
+    expect(
+      parseListExtras({ looking_for: null, items: [] }).lookingFor,
+    ).toEqual([]);
+  });
+});

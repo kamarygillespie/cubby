@@ -618,6 +618,10 @@ create table public.gift_ideas (
 
 RLS: owners manage their own rows. A gift idea's `giftee_id` must be one of the owner's own people. Separate from `items`, so nothing here reaches the wishlist, totals or spending.
 
+## SQL — Looking For on Share Pages (migration `20261128110000`, KAM-105)
+
+`wishlists.show_looking_for boolean not null default false`. `get_shared_list_extras()` adds `looking_for`: the owner's **open** entries (title, budget, notes), only when the list has `show_looking_for` on. Found entries are never shared.
+
 ## SQL — Seed Data (Default Taxonomy)
 
 ```sql

@@ -1,6 +1,16 @@
 import { beforeAll, describe, expect, test } from "vitest";
 import { listItemTypes } from "./item-types";
-import { addItemsToWishlists, createWishlist, getWishlist } from "./wishlists";
+import {
+  addItemsToWishlists,
+  createWishlist,
+  getWishlist,
+  setWishlistShowLookingFor,
+} from "./wishlists";
+import {
+  addLookingFor,
+  listLookingFor,
+  markLookingForFound,
+} from "./looking-for";
 import { createItem, updateItem } from "./items";
 import {
   getSharedListExtras,
@@ -84,5 +94,40 @@ describe("share page sizes and most wanted (integration)", () => {
       .update({ sizes: { rings: "99" } })
       .eq("id", owner.userId);
     expect(await getSizes(owner.client)).toEqual({ rings: "6" });
+  });
+
+  test("Looking for entries are shared only when the list turns them on (KAM-105)", async () => {
+    const owner = await createTestUser();
+    const list = await createWishlist(owner.client, "Christmas");
+    const { share_token } = (await getWishlist(owner.client, list.id))!;
+    await addLookingFor(owner.client, {
+      title: "Desk lamp",
+      budget: 60,
+      notes: "warm light",
+    });
+    await addLookingFor(owner.client, {
+      title: "Rain jacket",
+      budget: null,
+      notes: null,
+    });
+    const [jacket] = (await listLookingFor(owner.client)).filter(
+      (e) => e.title === "Rain jacket",
+    );
+    const item = await createItem(owner.client, {
+      title: "Packable jacket",
+      item_type_id: bootsTypeId,
+    });
+    await markLookingForFound(owner.client, jacket.id, item.id);
+
+    const anon = createAnonClient();
+    expect((await getSharedListExtras(anon, share_token)).lookingFor).toEqual(
+      [],
+    );
+
+    await setWishlistShowLookingFor(owner.client, list.id, true);
+    // Open entries only: the found rain jacket isn't an idea any more.
+    expect((await getSharedListExtras(anon, share_token)).lookingFor).toEqual([
+      { title: "Desk lamp", budget: 60, notes: "warm light" },
+    ]);
   });
 });

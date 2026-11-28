@@ -60,7 +60,7 @@ export async function getWishlist(supabase: DbClient, id: string) {
   const { data, error } = await supabase
     .from("wishlists")
     .select(
-      `id, name, share_token, show_sizes, show_notes, occasion_date, created_at, wishlist_items(added_at, item:items(${ITEM_SELECT}))`,
+      `id, name, share_token, show_sizes, show_notes, show_looking_for, occasion_date, created_at, wishlist_items(added_at, item:items(${ITEM_SELECT}))`,
     )
     .eq("id", id)
     .order("added_at", { referencedTable: "wishlist_items", ascending: false })
@@ -155,6 +155,20 @@ export async function setWishlistShowNotes(
   const { error } = await supabase
     .from("wishlists")
     .update({ show_notes: show })
+    .eq("id", wishlistId);
+  if (error) throw error;
+}
+
+// Show the owner's Looking for entries on this list's share page (KAM-105).
+// Off by default.
+export async function setWishlistShowLookingFor(
+  supabase: DbClient,
+  wishlistId: string,
+  show: boolean,
+) {
+  const { error } = await supabase
+    .from("wishlists")
+    .update({ show_looking_for: show })
     .eq("id", wishlistId);
   if (error) throw error;
 }
