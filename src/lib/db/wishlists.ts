@@ -172,3 +172,16 @@ export async function setWishlistShowLookingFor(
     .eq("id", wishlistId);
   if (error) throw error;
 }
+
+// The lists an item is on (KAM-108). RLS limits it to the caller's own.
+export async function listIdsForItem(
+  supabase: DbClient,
+  itemId: string,
+): Promise<string[]> {
+  const { data, error } = await supabase
+    .from("wishlist_items")
+    .select("wishlist_id")
+    .eq("item_id", itemId);
+  if (error) throw error;
+  return data.map((row) => row.wishlist_id);
+}

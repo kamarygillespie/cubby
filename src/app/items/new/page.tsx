@@ -12,6 +12,7 @@ import { parseCapture } from "@/lib/page-capture";
 import { findItemByProductLink } from "@/lib/db/items";
 import { RefreshPrice } from "./refresh-price";
 import { getLookingFor } from "@/lib/db/looking-for";
+import { listWishlists } from "@/lib/db/wishlists";
 
 export const metadata: Metadata = { title: "Add item" };
 
@@ -28,17 +29,20 @@ export default async function NewItemPage({
   const rawCapture = one(params.capture);
   const captured = parseCapture(rawCapture);
   const supabase = await createClient();
-  const [itemTypes, categories, existing, lookingFor] = await Promise.all([
-    listItemTypes(supabase),
-    listCategories(supabase),
-    captured && one(params.new) !== "1"
-      ? findItemByProductLink(supabase, captured.link)
-      : null,
-    // "Found it" from the Looking for list (KAM-102).
-    one(params.lookingFor)
-      ? getLookingFor(supabase, one(params.lookingFor)!)
-      : null,
-  ]);
+  const [itemTypes, categories, existing, lookingFor, lists] =
+    await Promise.all([
+      listItemTypes(supabase),
+      listCategories(supabase),
+      captured && one(params.new) !== "1"
+        ? findItemByProductLink(supabase, captured.link)
+        : null,
+      // "Found it" from the Looking for list (KAM-102).
+      one(params.lookingFor)
+        ? getLookingFor(supabase, one(params.lookingFor)!)
+        : null,
+      // For the Lists picker under Add details (KAM-108).
+      listWishlists(supabase),
+    ]);
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-md flex-col gap-2 p-4">
@@ -70,6 +74,7 @@ export default async function NewItemPage({
           action={addItem}
           sharedLink={captured ? null : sharedLink}
           captured={captured}
+          lists={lists.map((w) => ({ id: w.id, name: w.name }))}
           lookingFor={
             lookingFor && !lookingFor.found_at
               ? {

@@ -294,3 +294,17 @@ export async function setShowLookingForAction(
   await setWishlistShowLookingFor(await createClient(), wishlistId, show);
   revalidatePath(`/wishlists/${wishlistId}`);
 }
+
+// One item on or off one list, from its details (KAM-108). RLS ensures the
+// item and list are the caller's; re-adding is a no-op.
+export async function setItemOnListAction(
+  itemId: string,
+  wishlistId: string,
+  on: boolean,
+) {
+  const supabase = await createClient();
+  if (on) await addItemsToWishlists(supabase, [itemId], [wishlistId]);
+  else await removeItemFromWishlist(supabase, wishlistId, itemId);
+  revalidatePath("/");
+  revalidatePath("/wishlists", "layout");
+}

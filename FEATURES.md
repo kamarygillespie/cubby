@@ -43,6 +43,7 @@ Scope is deliberately tight for V1 so Oct 10 is achievable, with everything else
 
 ### Wishlist sharing
 
+- **Lists while adding or editing (KAM-108):** Add item has a **Lists** picker under **Add details** (empty by default), and the edit page shows the item's lists ticked. Ticking adds it and unticking takes it off when saved. An item's details have **Add to list**, which opens the same checkboxes and saves each tick right away. Items placed this way don't count as "Not on a list"
 - Multi-select items → add to one or more named wishlists (Wishlist tab only — purchased/gifted items aren't offered; a new list can be created inline from the picker, and re-adding an item already on a list is a silent no-op)
 - Public, no-login share link per wishlist (`/share/<token>`, copied from the list page). Purchased/gifted items are hidden from it so givers don't duplicate a gift; the owner's **notes are shown** under each item (KAM-101, Nov 28, 2026: notes hold size, color and specifics givers need), unless the list's **Show my notes on the share link** is off. This reverses the Nov 9 KAM-38 decision to hide notes
 - **Gift claims (KAM-77):** on a share page, givers tap **I'm getting this** (optional name, no account) so nobody doubles up. Other givers see "Someone's getting this" (claimed items sort last), and the same browser can **Undo**. The owner doesn't see claims, even in their own preview, unless they turn on **Show claims** on /wishlists (off by default); then a list's page shows "Claimed by Aunt May"

@@ -8,6 +8,7 @@ import { PhotoInput } from "@/components/photo-input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { StarRatingInput } from "./star-rating-input";
+import { ListPicker } from "@/components/list-picker";
 import { ItemTypeField, type ItemTypeOption } from "./item-type-field";
 import type { ItemFormState } from "./item-form-state";
 
@@ -38,6 +39,8 @@ export function ItemForm({
   pendingLabel,
   variant = "wishlist",
   returnTo,
+  lists,
+  onListIds = [],
 }: {
   itemTypesByCategory: { category: string; itemTypes: ItemTypeOption[] }[];
   // Every visible category (incl. ones with no types yet), for "+ New type".
@@ -50,6 +53,9 @@ export function ItemForm({
   variant?: "wishlist" | "closet";
   // Where to go after saving ("/" or "/closet"); validated server-side.
   returnTo?: string;
+  // The owner's lists and the ones this item is on (KAM-108).
+  lists?: { id: string; name: string }[];
+  onListIds?: string[];
 }) {
   const [state, formAction, pending] = useActionState(action, null);
 
@@ -189,6 +195,10 @@ export function ItemForm({
           defaultValue={initial?.notes ?? ""}
         />
       </div>
+
+      {variant === "wishlist" && lists && (
+        <ListPicker lists={lists} defaultSelected={onListIds} />
+      )}
 
       {state?.error && (
         <p role="alert" className="text-destructive text-sm">

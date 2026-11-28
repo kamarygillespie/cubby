@@ -108,6 +108,12 @@ export default async function EditItemPage({
             categories={categories}
             action={updateItemAction.bind(null, item.id)}
             initial={item}
+            lists={wishlists.map((w) => ({ id: w.id, name: w.name }))}
+            onListIds={wishlists
+              .filter((w) =>
+                w.wishlist_items.some((wi) => wi.item_id === item.id),
+              )
+              .map((w) => w.id)}
             submitLabel="Save changes"
             variant={item.source === "closet" ? "closet" : "wishlist"}
             returnTo={returnTo}

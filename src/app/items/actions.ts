@@ -23,6 +23,12 @@ import type { BulkResult } from "../types/actions";
 import type { ItemFormState } from "./item-form-state";
 import { checkItemPriceAction } from "./price-actions";
 import { markLookingForFound } from "@/lib/db/looking-for";
+import {
+  addItemsToWishlists,
+  listIdsForItem,
+  removeItemFromWishlist,
+} from "@/lib/db/wishlists";
+import { desiredLists, listChanges } from "@/lib/list-changes";
 
 function chosenFile(formData: FormData): File | null {
   const file = formData.get("image");
@@ -32,6 +38,21 @@ function chosenFile(formData: FormData): File | null {
 // Only known in-app destinations, so return_to can't become an open redirect.
 function safeReturnTo(formData: FormData): "/" | "/closet" {
   return formData.get("return_to") === "/closet" ? "/closet" : "/";
+}
+
+// Put an item on the lists ticked in its form, and take it off unticked
+// ones (KAM-108). RLS ensures both the item and the lists are the caller's.
+async function syncItemLists(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  itemId: string,
+  formData: FormData,
+  current: string[],
+) {
+  const { add, remove } = listChanges(current, desiredLists(formData));
+  if (add.length) await addItemsToWishlists(supabase, [itemId], add);
+  for (const wishlistId of remove) {
+    await removeItemFromWishlist(supabase, wishlistId, itemId);
+  }
 }
 
 function revalidateItemViews() {
@@ -66,6 +87,8 @@ export async function addItem(
       ...parsed.values,
       image_url: imageUrl,
     });
+    // Lists picked while adding (KAM-108).
+    await syncItemLists(supabase, item.id, formData, []);
     // "Found it" from the Looking for list (KAM-102): tick the entry off.
     const lookingForId = String(formData.get("looking_for_id") ?? "");
     if (lookingForId) {
@@ -127,6 +150,13 @@ export async function updateItemAction(
       ...parsed.values,
       image_url: imageUrl,
     });
+    // Lists ticked or unticked on the edit page (KAM-108).
+    await syncItemLists(
+      supabase,
+      itemId,
+      formData,
+      await listIdsForItem(supabase, itemId),
+    );
 
     // A price typed in by hand counts as a successful check (KAM-90), so
     // the item stops showing "Check by hand". Recorded after the update,

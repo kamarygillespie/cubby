@@ -12,6 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { findSavedItemAction, type SavedItemMatch } from "../saved-item-action";
 import { savedItemMessage } from "@/lib/saved-item";
+import { ListPicker } from "@/components/list-picker";
 import { ChevronDown, ImageIcon, Link2, Loader2 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -47,6 +48,7 @@ export function AddItemFlow({
   sharedLink = null,
   captured = null,
   lookingFor = null,
+  lists = [],
 }: {
   itemTypesByCategory: { category: string; itemTypes: ItemTypeOption[] }[];
   categories: { id: string; name: string }[];
@@ -63,6 +65,8 @@ export function AddItemFlow({
     notes: string | null;
     itemTypeId: string | null;
   } | null;
+  // The owner's lists, for the Lists picker under Add details (KAM-108).
+  lists?: { id: string; name: string }[];
 }) {
   const [state, formAction, pending] = useActionState(action, null);
 
@@ -674,6 +678,8 @@ export function AddItemFlow({
               </p>
             )}
           </div>
+          {/* Put it on lists straight away (KAM-108). */}
+          <ListPicker lists={lists} />
         </div>
       </div>
 

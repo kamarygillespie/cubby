@@ -37,6 +37,7 @@ import { DeleteItemButton } from "./items/[id]/edit/delete-item-button";
 import { PriceDisplay } from "./price-display";
 import { TargetPriceField } from "./target-price";
 import { PriceHistory } from "./price-history-chart";
+import { ItemListsPicker } from "./item-lists-picker";
 import { ReturnByLabel, ReturnWindowField } from "./return-window";
 
 export type Item = Awaited<ReturnType<typeof listItems>>[number];
@@ -265,21 +266,30 @@ function ItemSheet({
 
         {item.notes && <p className="text-muted-foreground">{item.notes}</p>}
 
-        {lists.length > 0 && (
-          <p className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-xs">
-            <ListChecks className="size-3.5" aria-hidden />
-            <span>On</span>
-            {lists.map((list) => (
-              <Link
-                key={list.id}
-                href={`/wishlists/${list.id}`}
-                className="bg-accent text-accent-foreground hover:bg-accent/70 rounded px-1.5 py-0.5"
-              >
-                {list.name}
-              </Link>
-            ))}
-          </p>
-        )}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {lists.length > 0 && (
+            <p className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-xs">
+              <ListChecks className="size-3.5" aria-hidden />
+              <span>On</span>
+              {lists.map((list) => (
+                <Link
+                  key={list.id}
+                  href={`/wishlists/${list.id}`}
+                  className="bg-accent text-accent-foreground hover:bg-accent/70 rounded px-1.5 py-0.5"
+                >
+                  {list.name}
+                </Link>
+              ))}
+            </p>
+          )}
+          {!item.purchased && !item.gifted && (
+            <ItemListsPicker
+              itemId={item.id}
+              title={item.title}
+              onListIds={lists.map((l) => l.id)}
+            />
+          )}
+        </div>
 
         <div className="grid grid-cols-2 gap-2">
           <form action={() => setFlag("purchased", !item.purchased)}>
