@@ -10,8 +10,10 @@ import {
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { findSavedItemAction, type SavedItemMatch } from "../saved-item-action";
+import { savedItemMessage } from "@/lib/saved-item";
 import { ChevronDown, ImageIcon, Link2, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -75,6 +77,8 @@ export function AddItemFlow({
   // The store refused to let Cubby read the page (e.g. H&M).
   const [blockedBy, setBlockedBy] = useState<string | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  // This link is already saved (KAM-107); null once dismissed.
+  const [duplicate, setDuplicate] = useState<SavedItemMatch | null>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
 
   const [title, setTitle] = useState(captured?.title ?? "");
@@ -113,8 +117,13 @@ export function AddItemFlow({
     setLinkError(null);
     setStep("finding");
 
-    const details = await fetchLinkDetails(url);
+    // Duplicate check alongside the page lookup (KAM-107).
+    const [details, saved] = await Promise.all([
+      fetchLinkDetails(url),
+      findSavedItemAction(url),
+    ]);
     if (id !== lookup.current) return;
+    setDuplicate(saved);
 
     if (details?.title) setTitle(details.title);
     if (details?.price != null) setPrice(String(details.price));
@@ -215,6 +224,7 @@ export function AddItemFlow({
     setFetchFailed(false);
     setBlockedBy(null);
     setDetailsOpen(false);
+    setDuplicate(null);
     setErrors({});
     setItemTypeId(null);
     setSuggestions([]);
@@ -401,6 +411,34 @@ export function AddItemFlow({
       />
       {lookingFor && (
         <input type="hidden" name="looking_for_id" value={lookingFor.id} />
+      )}
+
+      {duplicate && (
+        <div
+          role="status"
+          className="border-brand/40 bg-brand/5 flex flex-col gap-2 rounded-xl border p-3 text-sm"
+        >
+          <p className="font-medium">{savedItemMessage(duplicate).heading}</p>
+          <p className="text-muted-foreground">
+            {savedItemMessage(duplicate).detail}
+          </p>
+          <div className="flex gap-2">
+            <Link
+              href={savedItemMessage(duplicate).href(duplicate.id)}
+              className={buttonVariants({ size: "sm", variant: "outline" })}
+            >
+              Open it
+            </Link>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => setDuplicate(null)}
+            >
+              Add anyway
+            </Button>
+          </div>
+        </div>
       )}
 
       {showPreview ? (
