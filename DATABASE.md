@@ -622,6 +622,16 @@ RLS: owners manage their own rows. A gift idea's `giftee_id` must be one of the 
 
 `wishlists.show_looking_for boolean not null default false`. `get_shared_list_extras()` adds `looking_for`: the owner's **open** entries (title, budget, notes), only when the list has `show_looking_for` on. Found entries are never shared.
 
+## SQL — Received Gifts (migration `20261128120000`, KAM-106)
+
+```sql
+alter table public.items
+  add column gift_from text check (char_length(gift_from) <= 60),  -- who gave it
+  add column thanked_at timestamptz;                                -- thank-you sent
+```
+
+Set on gifts received (gifted, not purchased) through the What I got page. Owner only, via items' RLS. "Got it" on a claim sets `gifted = true` and `gift_from` to the claimer's name, and leaves `purchased` alone. Claims are read through the owner's column-limited `item_claims` access (never `claimer_key`).
+
 ## SQL — Seed Data (Default Taxonomy)
 
 ```sql

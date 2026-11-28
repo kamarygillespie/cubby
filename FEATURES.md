@@ -61,6 +61,10 @@ Scope is deliberately tight for V1 so Oct 10 is achievable, with everything else
 - Installable PWA (mobile + desktop)
 - Theme picker: Light / Dim / Dark / System. "Dim" is the in-between option — a soft slate palette with lower contrast than dark; System (the default) follows the OS setting. Saved per device, not per account (see `ARCHITECTURE.md` → Theming)
 
+### What I got (KAM-106)
+
+- `/received` (from More) is for after the holidays. **Spoiler-proof:** claims aren't even loaded until **Reveal what people said they're getting**. Then each claimed gift shows the giver's name (if they left one) and **Got it**, which marks it gifted, so it lands in the closet as a gift, and records who it's from. **Thank-yous** group received gifts by giver (case-insensitive), with a tick per person or per gift. Gifts with no giver yet sit under "Who were these from?" with a **From…** field
+
 ### Gifts I'm giving (KAM-104)
 
 - `/gifts` (desktop header and More) plans gifts for other people. You add people with an optional group ("My family", "Mav's family") and budget, and each gets gift ideas (title, optional price, link and notes). Each idea moves **Idea → Bought → Wrapped → Given** with one tap on its status (tapping Given goes back to Idea, so a mistake is easy to undo). Each person shows spent vs. budget, where spent = bought, wrapped and given, with a bar that turns red and "$10.00 over" when over budget. An overall summary shows people, spent of total budget, and how many still have nothing bought. **Copy for ideas** copies a prompt for ChatGPT or Claude asking for gifts under what's left in that person's budget, listing what's covered and the ideas so far. Separate from the owner's own wishlist and spending
