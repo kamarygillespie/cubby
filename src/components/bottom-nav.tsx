@@ -88,7 +88,7 @@ export function BottomNav() {
       />
       <nav
         aria-label="Main"
-        className="bg-background/95 fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden"
+        className="bg-background/90 fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_-10px_var(--shadow-tint-3)] backdrop-blur sm:hidden"
       >
         <ul className="grid h-16 grid-cols-5">
           {TABS.map(({ href, label, Icon, match }) => {

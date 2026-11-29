@@ -83,7 +83,7 @@ export function ItemCard({
           setOpen(true);
         }}
       >
-        <span className="bg-secondary ring-foreground/5 relative block aspect-square w-full overflow-hidden rounded-2xl ring-1">
+        <span className="bg-secondary tile-shade ring-foreground/5 relative block aspect-square w-full overflow-hidden rounded-2xl shadow-md ring-1 transition-[translate,box-shadow] duration-200 group-hover:-translate-y-1 group-hover:shadow-lg motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
           {item.image_url ? (
             <Image
               src={item.image_url}

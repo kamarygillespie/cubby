@@ -79,7 +79,7 @@ export function PersonCard({ person }: { person: Giftee }) {
 
   return (
     <li
-      className="bg-card flex flex-col gap-3 rounded-xl border p-4"
+      className="bg-card surface-raised flex flex-col gap-3 rounded-xl border p-4"
       aria-label={person.name}
     >
       <div className="flex items-start justify-between gap-2">

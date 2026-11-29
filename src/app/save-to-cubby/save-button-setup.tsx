@@ -48,7 +48,7 @@ export function SaveButtonSetup() {
 
   return (
     <>
-      <section className="flex flex-col gap-3 rounded-2xl border p-4">
+      <section className="bg-card surface-raised flex flex-col gap-3 rounded-2xl border p-4">
         <h2 className="text-lg">On a computer</h2>
         <Steps
           items={[
@@ -74,7 +74,7 @@ export function SaveButtonSetup() {
         </p>
       </section>
 
-      <section className="flex flex-col gap-3 rounded-2xl border p-4">
+      <section className="bg-card surface-raised flex flex-col gap-3 rounded-2xl border p-4">
         <h2 className="text-lg">On an iPhone</h2>
         <Steps
           items={[
@@ -89,7 +89,7 @@ export function SaveButtonSetup() {
         <CopyButton value={shortcutScript} label="Copy iPhone script" />
       </section>
 
-      <section className="flex flex-col gap-3 rounded-2xl border p-4">
+      <section className="bg-card surface-raised flex flex-col gap-3 rounded-2xl border p-4">
         <h2 className="text-lg">Updating a price</h2>
         <p className="text-muted-foreground text-sm">
           Use Save to Cubby on something you&apos;ve already saved, and Cubby

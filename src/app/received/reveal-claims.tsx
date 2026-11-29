@@ -50,7 +50,7 @@ export function RevealClaims() {
   return (
     <section className="flex flex-col gap-2" aria-label="Claimed gifts">
       <h2 className="text-sm font-medium">Claimed by givers</h2>
-      <ul className="divide-y rounded-xl border">
+      <ul className="bg-card surface-raised divide-y rounded-xl border">
         {claims.map((claim) => {
           const done = received.includes(claim.itemId);
           return (

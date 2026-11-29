@@ -34,7 +34,10 @@ export function ThankYous({ groups }: { groups: ThankYouGroup[] }) {
         const ids = group.gifts.map((g) => g.id);
         const all = ids.every((id) => thanked.has(id));
         return (
-          <li key={group.from ?? "unknown"} className="rounded-xl border p-3">
+          <li
+            key={group.from ?? "unknown"}
+            className="bg-card surface-raised rounded-xl border p-3"
+          >
             {group.from ? (
               <label className="flex items-center gap-2 font-medium">
                 <Checkbox

@@ -49,7 +49,7 @@ export default async function MorePage() {
         )}
       </div>
 
-      <ul className="divide-y rounded-xl border">
+      <ul className="bg-card surface-raised divide-y rounded-xl border">
         {LINKS.map(({ href, label, Icon }) => (
           <li key={href}>
             <Link href={href} className="flex items-center gap-3 p-3 text-sm">
@@ -64,7 +64,7 @@ export default async function MorePage() {
         ))}
       </ul>
 
-      <div className="flex items-center justify-between rounded-xl border p-3">
+      <div className="bg-card surface-raised flex items-center justify-between rounded-xl border p-3">
         <span className="text-sm">Theme</span>
         <ThemeToggle />
       </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   FIELDS,
   MAX_IMPORT_ROWS,
@@ -19,8 +20,6 @@ import { copyCapturedImage } from "../items/fetch-link-details";
 import { importItemsAction } from "./actions";
 
 type TypeOption = { id: string; name: string; category: string };
-
-const selectClass = "bg-background h-8 w-full rounded-md border px-2 text-sm";
 
 // CSV import (KAM-87): pick a file, check the column mapping and preview,
 // then add. Photos are copied into Cubby's storage first.
@@ -142,7 +141,7 @@ export function ImportItems({ types }: { types: TypeOption[] }) {
             </p>
           )}
 
-          <fieldset className="flex flex-col gap-2 rounded-xl border p-3">
+          <fieldset className="bg-card surface-raised flex flex-col gap-2 rounded-xl border p-3">
             <legend className="px-1 text-sm font-medium">Columns</legend>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {FIELDS.filter(
@@ -152,9 +151,9 @@ export function ImportItems({ types }: { types: TypeOption[] }) {
                   <Label htmlFor={`col-${field.key}`} className="text-xs">
                     {field.label}
                   </Label>
-                  <select
+                  <NativeSelect
                     id={`col-${field.key}`}
-                    className={selectClass}
+                    wrapperClassName="w-full"
                     value={map[field.key] ?? ""}
                     onChange={(e) =>
                       setMap((m) => {
@@ -172,7 +171,7 @@ export function ImportItems({ types }: { types: TypeOption[] }) {
                         {h || `Column ${i + 1}`}
                       </option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </div>
               ))}
             </div>
@@ -182,9 +181,9 @@ export function ImportItems({ types }: { types: TypeOption[] }) {
             <Label htmlFor="fallback-type" className="text-sm">
               Item type for rows without a matching type
             </Label>
-            <select
+            <NativeSelect
               id="fallback-type"
-              className={selectClass}
+              wrapperClassName="w-full"
               value={fallbackTypeId}
               onChange={(e) => setFallbackTypeId(e.target.value)}
             >
@@ -193,7 +192,7 @@ export function ImportItems({ types }: { types: TypeOption[] }) {
                   {t.name} ({t.category})
                 </option>
               ))}
-            </select>
+            </NativeSelect>
             {unmatchedTypes.length > 0 && (
               <p className="text-muted-foreground text-xs">
                 Not in your types: {unmatchedTypes.slice(0, 6).join(", ")}
@@ -208,7 +207,7 @@ export function ImportItems({ types }: { types: TypeOption[] }) {
               {valid.length === 1 ? "" : "s"} ready
               {errors.length > 0 && `, ${errors.length} with problems`}
             </p>
-            <ul className="divide-y rounded-xl border text-sm">
+            <ul className="bg-card surface-raised divide-y rounded-xl border text-sm">
               {valid.slice(0, 5).map((r, i) => (
                 <li key={i} className="flex justify-between gap-2 px-3 py-2">
                   <span className="truncate">{r.title}</span>

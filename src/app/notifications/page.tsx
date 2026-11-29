@@ -67,7 +67,10 @@ export default async function NotificationsPage() {
           you know here when something drops or a favorite store has a sale.
         </p>
       ) : (
-        <ul className="divide-y rounded-xl border" aria-label="Alerts">
+        <ul
+          className="bg-card surface-raised divide-y rounded-xl border"
+          aria-label="Alerts"
+        >
           {alerts.map((alert) => {
             const Icon =
               alert.kind === "store_sale"
@@ -123,7 +126,7 @@ export default async function NotificationsPage() {
         </ul>
       )}
 
-      <section className="flex flex-col gap-3 rounded-xl border p-4">
+      <section className="bg-card surface-raised flex flex-col gap-3 rounded-xl border p-4">
         <h2 className="font-medium">Push alerts</h2>
         <p className="text-muted-foreground text-sm">
           At most one push a day, summarizing new alerts.
@@ -131,7 +134,7 @@ export default async function NotificationsPage() {
         <PushToggle />
       </section>
 
-      <section className="flex flex-col gap-3 rounded-xl border p-4">
+      <section className="bg-card surface-raised flex flex-col gap-3 rounded-xl border p-4">
         <h2 className="font-medium">Alert me about</h2>
         <SettingsForm settings={settings} />
       </section>
