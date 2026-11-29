@@ -448,7 +448,7 @@ export function AddItemFlow({
       {showPreview ? (
         <section
           aria-label="Product found"
-          className="bg-card overflow-hidden rounded-2xl border"
+          className="bg-card surface-raised overflow-hidden rounded-2xl border"
         >
           <div className="bg-muted relative h-28 w-full sm:h-56">
             {photo ? (

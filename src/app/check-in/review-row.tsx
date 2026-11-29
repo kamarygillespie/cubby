@@ -31,7 +31,7 @@ export function ReviewRow({
     });
 
   return (
-    <li className="bg-card flex items-center gap-3 rounded-xl border p-3">
+    <li className="bg-card surface-raised flex items-center gap-3 rounded-xl border p-3">
       {item.image_url ? (
         <Image
           src={item.image_url}

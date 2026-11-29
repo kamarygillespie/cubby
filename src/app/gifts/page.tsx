@@ -65,7 +65,7 @@ export default async function GiftsPage() {
       {people.length > 0 && (
         <section
           aria-label="Overall"
-          className="grid grid-cols-3 gap-2 rounded-xl border p-3 text-center"
+          className="bg-card surface-raised grid grid-cols-3 gap-2 rounded-xl border p-3 text-center"
         >
           <div>
             <p className="text-muted-foreground text-xs">People</p>

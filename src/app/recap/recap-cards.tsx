@@ -17,7 +17,7 @@ function Card({
   children?: React.ReactNode;
 }) {
   return (
-    <li className="bg-card flex min-h-72 w-[85%] shrink-0 snap-center flex-col justify-center gap-2 rounded-3xl border p-6 shadow-sm sm:w-full">
+    <li className="bg-card surface-raised flex min-h-72 w-[85%] shrink-0 snap-center flex-col justify-center gap-2 rounded-3xl border p-6 sm:w-full">
       <p className="text-muted-foreground text-sm">{eyebrow}</p>
       <p className="font-heading text-4xl leading-tight">{big}</p>
       {children && <div className="text-muted-foreground">{children}</div>}
@@ -115,7 +115,7 @@ export function RecapCards({
 
       <section
         aria-label="Share"
-        className="flex flex-col gap-2 rounded-2xl border p-4"
+        className="bg-card surface-raised flex flex-col gap-2 rounded-2xl border p-4"
       >
         <label className="flex items-center gap-2 text-sm">
           <Checkbox

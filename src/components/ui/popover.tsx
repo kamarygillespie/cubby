@@ -29,7 +29,7 @@ function PopoverContent({
         <PopoverPrimitive.Popup
           data-slot="popover-content"
           className={cn(
-            "bg-popover text-popover-foreground ring-foreground/10 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 flex w-56 origin-(--transform-origin) flex-col gap-1 rounded-xl p-1.5 text-sm shadow-md ring-1 duration-100 outline-none",
+            "bg-popover text-popover-foreground ring-foreground/10 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 flex w-56 origin-(--transform-origin) flex-col gap-1 rounded-xl p-1.5 text-sm shadow-lg ring-1 duration-100 outline-none",
             className,
           )}
           {...props}

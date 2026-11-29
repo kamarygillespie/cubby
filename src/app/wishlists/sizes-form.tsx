@@ -19,7 +19,7 @@ export function SizesForm({ sizes }: { sizes: Sizes }) {
 
   return (
     <details
-      className="bg-card rounded-xl border p-3 text-sm"
+      className="bg-card surface-raised rounded-xl border p-3 text-sm"
       open={open}
       onToggle={(e) => setOpen(e.currentTarget.open)}
     >

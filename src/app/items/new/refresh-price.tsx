@@ -35,7 +35,7 @@ export function RefreshPrice({
         <p className="text-muted-foreground">{title}</p>
       </div>
 
-      <dl className="flex flex-col gap-3 rounded-2xl border p-4">
+      <dl className="bg-card surface-raised flex flex-col gap-3 rounded-2xl border p-4">
         <div className="flex items-center justify-between gap-3">
           <dt className="text-muted-foreground text-sm">Saved price</dt>
           <dd>

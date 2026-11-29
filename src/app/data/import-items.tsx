@@ -142,7 +142,7 @@ export function ImportItems({ types }: { types: TypeOption[] }) {
             </p>
           )}
 
-          <fieldset className="flex flex-col gap-2 rounded-xl border p-3">
+          <fieldset className="bg-card surface-raised flex flex-col gap-2 rounded-xl border p-3">
             <legend className="px-1 text-sm font-medium">Columns</legend>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {FIELDS.filter(
@@ -208,7 +208,7 @@ export function ImportItems({ types }: { types: TypeOption[] }) {
               {valid.length === 1 ? "" : "s"} ready
               {errors.length > 0 && `, ${errors.length} with problems`}
             </p>
-            <ul className="divide-y rounded-xl border text-sm">
+            <ul className="bg-card surface-raised divide-y rounded-xl border text-sm">
               {valid.slice(0, 5).map((r, i) => (
                 <li key={i} className="flex justify-between gap-2 px-3 py-2">
                   <span className="truncate">{r.title}</span>

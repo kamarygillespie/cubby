@@ -50,7 +50,10 @@ export default async function LookingForPage() {
           lamp for the office.
         </p>
       ) : (
-        <ul className="divide-y rounded-xl border" aria-label="Looking for">
+        <ul
+          className="bg-card surface-raised divide-y rounded-xl border"
+          aria-label="Looking for"
+        >
           {open.map((entry) => (
             <li key={entry.id} className="flex items-start gap-3 p-3">
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">

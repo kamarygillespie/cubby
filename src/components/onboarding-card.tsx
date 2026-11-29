@@ -11,7 +11,7 @@ export function OnboardingCard({ steps }: { steps: OnboardingStep[] }) {
   return (
     <section
       aria-labelledby="onboarding-title"
-      className="bg-muted/40 flex flex-col gap-3 rounded-xl border p-4"
+      className="bg-card surface-raised flex flex-col gap-3 rounded-xl border p-4"
     >
       <div className="flex items-start justify-between gap-2">
         <div>
