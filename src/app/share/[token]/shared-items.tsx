@@ -6,6 +6,7 @@ import { ExternalLink, Gift, Ruler, Star } from "lucide-react";
 import { cn } from "cn";
 import { Card, CardContent } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
+import { NativeSelect } from "@/components/ui/native-select";
 import type { ClaimState } from "@/lib/claims";
 import {
   BUDGETS,
@@ -105,17 +106,16 @@ export function SharedItems({
           </div>
           <label className="text-muted-foreground flex items-center gap-2 text-sm">
             Sort
-            <select
+            <NativeSelect
               value={sort}
               onChange={(e) => setSort(e.target.value as ShareSort)}
-              className="bg-background text-foreground rounded-md border px-2 py-1"
             >
               {SORTS.map((s) => (
                 <option key={s.value} value={s.value}>
                   {s.label}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </label>
         </div>
       )}
